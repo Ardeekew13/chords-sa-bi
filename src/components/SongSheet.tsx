@@ -35,9 +35,9 @@ export function SongSheet({
 
         return (
           <section key={idx} className="mb-5 break-inside-avoid">
-            <h3 className="mb-1 font-sans text-[0.8em] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            <h3 className="mb-1 font-sans text-[0.8em] font-bold uppercase tracking-wider text-label dark:text-label-dark">
               {sec.name}
-              {times > 1 && <span className="ml-2 rounded bg-amber-500/15 px-1.5 py-0.5">×{times}</span>}
+              {times > 1 && <span className="ml-2 rounded bg-accent/15 px-1.5 py-0.5">×{times}</span>}
               {repeat && compactRepeats && <span className="ml-2 font-normal normal-case text-zinc-400">(repeat)</span>}
             </h3>
             {!(repeat && compactRepeats) && (
@@ -54,7 +54,7 @@ export function SongSheet({
                       key={i}
                       className={
                         l.type === "chords"
-                          ? "whitespace-pre font-bold leading-tight text-sky-600 dark:text-sky-400"
+                          ? "whitespace-pre font-bold leading-tight text-chord dark:text-chord-dark"
                           : "whitespace-pre leading-snug"
                       }
                     >

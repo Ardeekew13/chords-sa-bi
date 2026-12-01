@@ -85,12 +85,12 @@ export function SongView({ id, setlistId, index }: { id: string; setlistId?: str
       />
 
       {/* Controls */}
-      <div className="sticky top-[57px] z-10 border-b border-zinc-200 bg-zinc-50/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95">
+      <div className="sticky top-[57px] z-10 border-b border-zinc-200 bg-zinc-50/95 backdrop-blur dark:border-night-3 dark:bg-night-2/95">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-2 px-3 py-2 text-sm">
-          <div className="flex items-center gap-1 rounded-lg bg-white p-0.5 dark:bg-zinc-800">
+          <div className="flex items-center gap-1 rounded-lg bg-white p-0.5 dark:bg-night-3">
             <Btn variant="ghost" className="!px-2.5" onClick={() => setSteps(steps - 1)} aria-label="Transpose down">−</Btn>
             <div className="min-w-16 text-center">
-              <div className="font-mono font-bold text-sky-600 dark:text-sky-400">{curKey || "Key"}</div>
+              <div className="font-mono font-bold text-chord dark:text-chord-dark">{curKey || "Key"}</div>
               <div className="text-[10px] text-zinc-500">{steps > 0 ? `+${steps}` : steps}</div>
             </div>
             <Btn variant="ghost" className="!px-2.5" onClick={() => setSteps(steps + 1)} aria-label="Transpose up">＋</Btn>
@@ -110,7 +110,7 @@ export function SongView({ id, setlistId, index }: { id: string; setlistId?: str
           <Btn variant="soft" onClick={() => setShowTools(!showTools)}>Aa</Btn>
           {song.capo > 0 && <span className="text-xs text-zinc-500">Capo {song.capo}</span>}
           {song.link && (
-            <a href={song.link} target="_blank" rel="noreferrer" className="text-xs text-sky-600 underline dark:text-sky-400">
+            <a href={song.link} target="_blank" rel="noreferrer" className="text-xs text-chord underline dark:text-chord-dark">
               Source ↗
             </a>
           )}
@@ -143,14 +143,14 @@ export function SongView({ id, setlistId, index }: { id: string; setlistId?: str
           {(song.arrangement.length ? song.arrangement : song.sections.map((s) => s.id)).map((sid, i) => {
             const s = song.sections.find((x) => x.id === sid);
             return s ? (
-              <span key={i} className="rounded bg-zinc-200 px-1.5 py-0.5 dark:bg-zinc-800">{s.name}</span>
+              <span key={i} className="rounded bg-zinc-200 px-1.5 py-0.5 dark:bg-night-3">{s.name}</span>
             ) : null;
           })}
         </div>
 
         <SongSheet song={song} steps={steps} flats={flats} fontSize={prefs.fontSize} compactRepeats={prefs.compactRepeats} chordsOnly={prefs.chordsOnly} />
 
-        {song.notes && <p className="mt-6 whitespace-pre-wrap rounded-lg bg-zinc-100 p-3 text-sm text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">{song.notes}</p>}
+        {song.notes && <p className="mt-6 whitespace-pre-wrap rounded-lg bg-zinc-100 p-3 text-sm text-zinc-600 dark:bg-night-2 dark:text-zinc-400">{song.notes}</p>}
 
         {setlist && (
           <div className="mt-8 flex gap-2 pb-8">
@@ -189,13 +189,13 @@ function AddToSetlist({ songId, onClose }: { songId: string; onClose: () => void
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center" onClick={onClose}>
-      <div className="w-full max-w-md rounded-t-2xl bg-white p-4 dark:bg-zinc-900 sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
+      <div className="w-full max-w-md rounded-t-2xl bg-white p-4 dark:bg-night-2 sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 font-semibold">{done ? `Added to “${done}” ✓` : "Add to setlist"}</div>
         {!done && (
           <>
             <div className="max-h-64 space-y-1 overflow-y-auto">
               {setlists?.map((s) => (
-                <button key={s.id} onClick={() => add(s.id)} className="flex w-full justify-between rounded-lg px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                <button key={s.id} onClick={() => add(s.id)} className="flex w-full justify-between rounded-lg px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-night-3">
                   <span>{s.name}</span>
                   <span className="text-xs text-zinc-500">
                     {s.items.length} songs{s.items.some((i) => i.songId === songId) && " · already in"}

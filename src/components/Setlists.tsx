@@ -27,10 +27,10 @@ export function SetlistList() {
         <Btn variant="primary" onClick={create}>{Icon.plus} Create</Btn>
       </div>
       {setlists && !setlists.length && <Empty>No setlists yet. Create one, then add songs to it.</Empty>}
-      <ul className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+      <ul className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 dark:divide-night-3 dark:border-night-3">
         {setlists?.map((s) => (
           <li key={s.id}>
-            <button onClick={() => go(`setlist/${s.id}`)} className="flex w-full items-center justify-between px-4 py-3 text-left hover:bg-zinc-100 dark:hover:bg-zinc-900">
+            <button onClick={() => go(`setlist/${s.id}`)} className="flex w-full items-center justify-between px-4 py-3 text-left hover:bg-zinc-100 dark:hover:bg-night-2">
               <div>
                 <div className="font-medium">{s.name}</div>
                 {s.date && <div className="text-xs text-zinc-500">{s.date}</div>}
@@ -103,15 +103,15 @@ export function SetlistView({ id }: { id: string }) {
             const steps = it.transpose ?? s.transpose;
             const key = transposeKey(s.key || guessKey(s.sections), steps, s.preferFlats);
             return (
-              <li key={i + it.songId} className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-2 py-2 dark:border-zinc-800 dark:bg-zinc-900">
+              <li key={i + it.songId} className="flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-2 py-2 dark:border-night-3 dark:bg-night-2">
                 <span className="w-5 text-right text-xs text-zinc-400">{i + 1}</span>
                 <button className="min-w-0 flex-1 text-left" onClick={() => go(`play/${id}/${i}`)}>
                   <div className="truncate font-medium">{s.title}</div>
                   <div className="truncate text-xs text-zinc-500">{s.artist}</div>
                 </button>
-                <div className="flex items-center rounded-lg bg-zinc-100 dark:bg-zinc-800">
+                <div className="flex items-center rounded-lg bg-zinc-100 dark:bg-night-3">
                   <button className="px-2 py-1" onClick={() => save({ items: setlist.items.map((x, j) => (j === i ? { ...x, transpose: steps - 1 } : x)) })}>−</button>
-                  <span className="min-w-8 text-center font-mono text-xs font-bold text-sky-600 dark:text-sky-400">{key || "–"}</span>
+                  <span className="min-w-8 text-center font-mono text-xs font-bold text-chord dark:text-chord-dark">{key || "–"}</span>
                   <button className="px-2 py-1" onClick={() => save({ items: setlist.items.map((x, j) => (j === i ? { ...x, transpose: steps + 1 } : x)) })}>＋</button>
                 </div>
                 <Btn variant="ghost" className="!px-1.5 !py-1" disabled={i === 0} onClick={() => move(i, i - 1)}>{Icon.up}</Btn>
@@ -139,7 +139,7 @@ export function SetlistView({ id }: { id: string }) {
 
       {picking && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center" onClick={() => setPicking(false)}>
-          <div className="flex max-h-[85vh] w-full max-w-md flex-col rounded-t-2xl bg-white p-4 dark:bg-zinc-900 sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="flex max-h-[85vh] w-full max-w-md flex-col rounded-t-2xl bg-white p-4 dark:bg-night-2 sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-2 flex items-center justify-between">
               <span className="font-semibold">Add songs</span>
               <Btn variant="primary" onClick={() => setPicking(false)}>Done</Btn>
@@ -152,13 +152,13 @@ export function SetlistView({ id }: { id: string }) {
                   <button
                     key={s.id}
                     onClick={() => save({ items: [...setlist.items, { songId: s.id, transpose: null }] })}
-                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-night-3"
                   >
                     <span className="min-w-0">
                       <span className="block truncate">{s.title}</span>
                       <span className="block truncate text-xs text-zinc-500">{[s.artist, ...s.categories].filter(Boolean).join(" · ")}</span>
                     </span>
-                    <span className={`text-sm ${count ? "text-amber-500" : "text-zinc-400"}`}>{count ? `✓${count > 1 ? count : ""}` : "+"}</span>
+                    <span className={`text-sm ${count ? "text-accent" : "text-zinc-400"}`}>{count ? `✓${count > 1 ? count : ""}` : "+"}</span>
                   </button>
                 );
               })}

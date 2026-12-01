@@ -14,6 +14,19 @@
 }
 
 
+/* Banig palette */
+@theme {
+  --color-accent: #f2b705;        /* mango yellow: buttons, highlights */
+  --color-accent-hover: #f7c934;
+  --color-chord: #0e8c8c;         /* sea teal: chords (light mode) */
+  --color-chord-dark: #2ec4c4;    /* brighter teal for dark mode */
+  --color-label: #d9480f;         /* sunset red: section labels */
+  --color-label-dark: #ff7a45;
+  --color-night: #0b0b12;         /* dark mode background */
+  --color-night-2: #15151f;       /* dark surfaces */
+  --color-night-3: #22222f;       /* dark borders / controls */
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -24,7 +37,7 @@ html {
 }
 
 body {
-  @apply bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+  @apply bg-white text-zinc-900 dark:bg-night dark:text-zinc-100;
 }
 
 pre {

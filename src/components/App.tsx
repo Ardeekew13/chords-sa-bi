@@ -4,7 +4,8 @@ import { guessKey, parseSongText } from "@/lib/chords";
 import { newSong, uid } from "@/lib/db";
 import { getSetlist, getSongs, isReady, putSong, startStore, useStore, useSyncStatus } from "@/lib/store";
 import { IS_ARTIFACT } from "@/lib/target";
-import { DialogHost } from "./ui";
+import { DialogHost, ThemeToggle } from "./ui";
+import { useTheme } from "@/lib/theme";
 import { go, useHashRoute } from "@/lib/router";
 import { SAMPLE_SONG } from "@/lib/sample";
 import { Library } from "./Library";
@@ -50,11 +51,12 @@ export default function App() {
 function SyncBanner() {
   const s = useSyncStatus();
   if (!s.note) return null;
-  return <div className="bg-amber-500/20 px-3 py-1.5 text-center text-xs">{s.note}</div>;
+  return <div className="bg-accent/20 px-3 py-1.5 text-center text-xs">{s.note}</div>;
 }
 
 function Routes({ path }: { path: string[] }) {
   const [p0, p1, p2] = path;
+  const [theme, setTheme] = useTheme();
 
   if (p0 === "song" && p1) return <SongView id={p1} />;
   if (p0 === "play" && p1) return <PlaySetlist setlistId={p1} index={+(p2 || 0)} />;
@@ -65,13 +67,16 @@ function Routes({ path }: { path: string[] }) {
   const tab = p0 === "setlists" ? "setlists" : p0 === "settings" ? "settings" : "songs";
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <header className="sticky top-0 z-20 bg-white/90 px-3 pt-3 backdrop-blur dark:bg-zinc-950/90">
+      <header className="sticky top-0 z-20 bg-white/90 px-3 pt-3 backdrop-blur dark:bg-night/90">
         <div className="mb-2 flex items-center gap-2">
           <span className="text-xl">🎸</span>
           <h1 className="text-lg font-bold">Chordbook</h1>
           <OfflineBadge />
+          <div className="ml-auto">
+            <ThemeToggle mode={theme} onChange={setTheme} />
+          </div>
         </div>
-        <nav className="flex gap-1 border-b border-zinc-200 dark:border-zinc-800">
+        <nav className="flex gap-1 border-b border-zinc-200 dark:border-night-3">
           {[
             ["songs", "Songs", ""],
             ["setlists", "Setlists", "setlists"],
@@ -80,7 +85,7 @@ function Routes({ path }: { path: string[] }) {
             <button
               key={k}
               onClick={() => go(path, { replace: true })}
-              className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === k ? "border-amber-500 font-semibold" : "border-transparent text-zinc-500"}`}
+              className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === k ? "border-accent font-semibold" : "border-transparent text-zinc-500"}`}
             >
               {label}
             </button>
@@ -117,5 +122,5 @@ function OfflineBadge() {
     };
   }, []);
   if (online) return null;
-  return <span className="ml-auto rounded-full bg-zinc-200 px-2 py-0.5 text-xs dark:bg-zinc-800">Offline ✓</span>;
+  return <span className="rounded-full bg-zinc-200 px-2 py-0.5 text-xs dark:bg-night-3">Offline ✓</span>;
 }

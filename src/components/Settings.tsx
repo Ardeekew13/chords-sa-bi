@@ -130,7 +130,7 @@ export function Settings() {
         <p>After opening it once online, it works fully offline.</p>
       </section>}
 
-      {msg && <div className="rounded-lg bg-amber-500/15 p-3">{msg}</div>}
+      {msg && <div className="rounded-lg bg-accent/15 p-3">{msg}</div>}
     </div>
   );
 }

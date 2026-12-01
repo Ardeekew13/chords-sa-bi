@@ -87,7 +87,7 @@ export function Library() {
       )}
 
       {toast && (
-        <div className="flex items-center gap-2 rounded-xl bg-amber-500/15 px-3 py-2 text-sm">
+        <div className="flex items-center gap-2 rounded-xl bg-accent/15 px-3 py-2 text-sm">
           <span className="flex-1">{toast.text}</span>
           {toast.id && (
             <>
@@ -101,7 +101,7 @@ export function Library() {
       )}
 
       {sheet != null && (
-        <div className="space-y-2 rounded-xl border border-amber-500/50 bg-amber-500/5 p-3">
+        <div className="space-y-2 rounded-xl border border-accent/50 bg-accent/5 p-3">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold">Paste a song{cat ? ` into ${cat}` : ""}</span>
             <button onClick={() => setSheet(null)} className="px-1 text-zinc-500" aria-label="Close">✕</button>
@@ -124,10 +124,10 @@ export function Library() {
 
       {songs && !list.length && <Empty>{songs.length ? "No songs match." : "No songs yet. Copy a song’s chords, then tap “📋 Paste”."}</Empty>}
 
-      <ul className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
+      <ul className="divide-y divide-zinc-200 overflow-hidden rounded-xl border border-zinc-200 dark:divide-night-3 dark:border-night-3">
         {list.map((s) => (
           <li key={s.id}>
-            <button onClick={() => go(`song/${s.id}`)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-zinc-100 dark:hover:bg-zinc-900">
+            <button onClick={() => go(`song/${s.id}`)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-zinc-100 dark:hover:bg-night-2">
               <div className="min-w-0 flex-1">
                 <div className="truncate font-medium">{s.title || "Untitled"}</div>
                 <div className="truncate text-xs text-zinc-500">
@@ -135,7 +135,7 @@ export function Library() {
                   {s.categories.length > 0 && <span className="ml-1 text-zinc-400">· {s.categories.join(", ")}</span>}
                 </div>
               </div>
-              {s.key && <span className="rounded-md bg-sky-500/10 px-2 py-0.5 font-mono text-xs font-bold text-sky-600 dark:text-sky-400">{transposeKey(s.key, s.transpose, s.preferFlats)}</span>}
+              {s.key && <span className="rounded-md bg-chord/10 px-2 py-0.5 font-mono text-xs font-bold text-chord dark:text-chord-dark">{transposeKey(s.key, s.transpose, s.preferFlats)}</span>}
             </button>
           </li>
         ))}
@@ -149,7 +149,7 @@ export function Chip({ active, children, onClick }: { active?: boolean; children
     <button
       onClick={onClick}
       className={`shrink-0 rounded-full border px-3 py-1 text-xs ${
-        active ? "border-amber-500 bg-amber-500 text-black" : "border-zinc-300 dark:border-zinc-700"
+        active ? "border-accent bg-accent text-black" : "border-zinc-300 dark:border-zinc-700"
       }`}
     >
       {children}

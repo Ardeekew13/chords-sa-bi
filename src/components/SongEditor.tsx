@@ -136,9 +136,9 @@ export function SongEditor({ id }: { id?: string }) {
         right={<Btn variant="primary" onClick={save}>Save</Btn>}
       />
       <main className="mx-auto max-w-3xl space-y-6 px-3 py-4">
-        <div className="flex gap-1 rounded-lg bg-zinc-200/70 p-1 text-sm dark:bg-zinc-800">
+        <div className="flex gap-1 rounded-lg bg-zinc-200/70 p-1 text-sm dark:bg-night-3">
           {(["edit", "preview"] as const).map((t) => (
-            <button key={t} onClick={() => setTab(t)} className={`flex-1 rounded-md py-1.5 capitalize ${tab === t ? "bg-white shadow dark:bg-zinc-950" : ""}`}>
+            <button key={t} onClick={() => setTab(t)} className={`flex-1 rounded-md py-1.5 capitalize ${tab === t ? "bg-white shadow dark:bg-night" : ""}`}>
               {t}
             </button>
           ))}
@@ -180,7 +180,7 @@ export function SongEditor({ id }: { id?: string }) {
                 <Field label="Categories">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {draft.categories.map((c) => (
-                      <span key={c} className="flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-xs text-black">
+                      <span key={c} className="flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-xs text-black">
                         {c}
                         <button onClick={() => update({ categories: draft.categories.filter((x) => x !== c) })}>✕</button>
                       </span>
@@ -209,7 +209,7 @@ export function SongEditor({ id }: { id?: string }) {
             {paste == null ? (
               <Btn className="w-full" onClick={() => setPaste("")}>📋 Paste / import a full chord sheet</Btn>
             ) : (
-              <section className="space-y-2 rounded-xl border border-amber-500/50 bg-amber-500/5 p-3">
+              <section className="space-y-2 rounded-xl border border-accent/50 bg-accent/5 p-3">
                 <div className="text-sm font-semibold">Paste chord sheet</div>
                 <p className="text-xs text-zinc-500">
                   Chords above lyrics or ChordPro <code>[G]inline</code>. Section headers like <code>[Verse 1]</code>, <code>Chorus:</code>, <code>Intro: G D Em C</code> are detected. An empty
@@ -258,7 +258,7 @@ export function SongEditor({ id }: { id?: string }) {
                       if (dragFrom != null) moveSeq(dragFrom, i);
                       setDragFrom(null);
                     }}
-                    className={`flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-2 py-1.5 dark:border-zinc-800 dark:bg-zinc-900 ${dragFrom === i ? "opacity-50" : ""}`}
+                    className={`flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-2 py-1.5 dark:border-night-3 dark:bg-night-2 ${dragFrom === i ? "opacity-50" : ""}`}
                   >
                     <span className="cursor-grab select-none px-1 text-zinc-400">⠿</span>
                     <span className="w-5 text-right text-xs text-zinc-400">{i + 1}</span>
@@ -273,7 +273,7 @@ export function SongEditor({ id }: { id?: string }) {
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   <span className="self-center text-xs text-zinc-500">Add to sequence:</span>
                   {draft.sections.map((s) => (
-                    <button key={s.id} onClick={() => update({ arrangement: [...draft.arrangement, s.id] })} className="rounded-full border border-zinc-300 px-2.5 py-1 text-xs hover:border-amber-500 dark:border-zinc-700">
+                    <button key={s.id} onClick={() => update({ arrangement: [...draft.arrangement, s.id] })} className="rounded-full border border-zinc-300 px-2.5 py-1 text-xs hover:border-accent dark:border-zinc-700">
                       + {s.name}
                     </button>
                   ))}
@@ -293,7 +293,7 @@ export function SongEditor({ id }: { id?: string }) {
                 </div>
               </div>
               {draft.sections.map((s) => (
-                <div key={s.id} className="rounded-xl border border-zinc-200 p-2 dark:border-zinc-800">
+                <div key={s.id} className="rounded-xl border border-zinc-200 p-2 dark:border-night-3">
                   <div className="mb-2 flex items-center gap-2">
                     <input
                       list="section-names"
@@ -301,7 +301,7 @@ export function SongEditor({ id }: { id?: string }) {
                       value={s.name}
                       onChange={(e) => updateSection(s.id, { name: e.target.value })}
                     />
-                    <span className={`whitespace-nowrap text-xs ${nameCounts[s.id] ? "text-zinc-500" : "text-amber-600"}`}>{nameCounts[s.id] ? `used ×${nameCounts[s.id]}` : "unused"}</span>
+                    <span className={`whitespace-nowrap text-xs ${nameCounts[s.id] ? "text-zinc-500" : "text-label"}`}>{nameCounts[s.id] ? `used ×${nameCounts[s.id]}` : "unused"}</span>
                     <Btn variant="ghost" className="!px-2 !py-1 text-xs" onClick={() => duplicateSection(s.id)}>Copy</Btn>
                     <Btn variant="ghost" className="!px-2 !py-1 text-red-500" onClick={() => removeSection(s.id)}>{Icon.x}</Btn>
                   </div>
